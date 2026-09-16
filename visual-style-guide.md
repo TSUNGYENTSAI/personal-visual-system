@@ -184,5 +184,5 @@ Provide this entire guide with the task's content. Choose relevant examples as v
 - [tokens/tokens.json](tokens/tokens.json) and [tokens/tokens.css](tokens/tokens.css) are generated from the JSON block above. Do not edit them by hand. Only colors are machine-readable in v0.1; numeric typography and spacing guidance remains in this guide.
 - [styles/base.css](styles/base.css) and [styles/patterns.css](styles/patterns.css) are minimal reference implementations. Fix shared behavior there, medium-specific composition in the relevant example, and design rules here.
 - Run `python3 tools/generate_tokens.py`, then `python3 tools/validate.py` after changes. Refresh affected screenshots after visual review; static screenshots are not automatically rebuilt or checked for freshness.
-- Screenshots are actual browser renders. The overview combines an article excerpt, a full process slide, and the diagram. The presentation image combines full slides. These compositions do not change the underlying examples.
+- Screenshots are actual browser renders: a representative article excerpt, one full process slide, and a complete diagram. Preview crops do not change the underlying examples.
 - English is canonical; keep the Traditional Chinese README aligned without maintaining a second specification. New visual judgments should enter this guide after repeated real use.

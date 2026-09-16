@@ -75,7 +75,7 @@ def main():
                 'tokens/tokens.json', 'tokens/tokens.css', 'styles/base.css', 'styles/patterns.css',
                 'style-preview.html', 'assets/fonts/Lato-Regular.ttf', 'assets/fonts/Lato-Bold.ttf', 'assets/fonts/OFL.txt']
     required += [f'examples/{name}.html' for name in ('article', 'presentation', 'diagram')]
-    required += [f'assets/examples/{name}.png' for name in ('overview', 'article', 'presentation', 'diagram')]
+    required += [f'assets/examples/{name}.png' for name in ('article', 'presentation', 'diagram')]
     for name in required:
         check((ROOT / name).is_file(), f'missing {name}')
     try:
@@ -128,7 +128,7 @@ def main():
         for link in re.findall(r'!?\[[^\]]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)', text):
             check_link(path, link.strip('<>'))
 
-    for name in ('overview','article','presentation','diagram'):
+    for name in ('article','presentation','diagram'):
         path = ROOT / f'assets/examples/{name}.png'
         if path.exists():
             data = path.read_bytes()
@@ -140,14 +140,14 @@ def main():
         path = ROOT / name
         if path.exists():
             content = path.read_text()
-            for asset in ('overview','article','presentation','diagram'):
+            for asset in ('article','presentation','diagram'):
                 check(f'(assets/examples/{asset}.png)' in content, f'{name}: missing displayed {asset} image')
     if errors:
         print(f'FAIL: {len(errors)} issue(s)')
         for error in errors:
             print(f'  - {error}')
         return 1
-    print(f'PASS: palette source and generated files, {len(documents)} HTML documents, local references, fonts, and four README images.')
+    print(f'PASS: palette source and generated files, {len(documents)} HTML documents, local references, fonts, and three README images.')
     print('Manual review still required: visual quality, interactions, contrast, and screenshot freshness.')
     return 0
 
