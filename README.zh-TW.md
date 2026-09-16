@@ -10,7 +10,7 @@
 
 AI 很快就能做出網頁或簡報，但要調整到自己想要的樣子，常常得重複說：顏色少一點、不要每段都包卡片、用留白拉出層級、把關係畫清楚。
 
-Personal Visual System 把這些判斷整理成可重複提供的背景資料。如果你經常請 AI 製作視覺作品，也發現自己在不同任務裡反覆提出相同修改，這份規格就能派上用場。
+Personal Visual System 把這些反覆出現的判斷整理成可以重複交給 AI 使用的視覺規格。如果你經常請 AI 製作視覺作品，也發現自己在不同任務裡反覆提出相同修改，這份規格就能派上用場。
 
 ## 同一套視覺語言，不同的構圖
 
@@ -22,7 +22,7 @@ Personal Visual System 把這些判斷整理成可重複提供的背景資料。
 
 保留閱讀節奏與層級，用一條細線標出重點。
 
-[查看原始碼](examples/article.html)
+[線上範例](https://tsungyentsai.github.io/personal-visual-system/examples/article.html) · [查看原始碼](examples/article.html)
 
 ### 投影片
 
@@ -30,7 +30,7 @@ Personal Visual System 把這些判斷整理成可重複提供的背景資料。
 
 把順序表達成流程。這是五張固定 16:9 投影片中的一張。
 
-[查看原始碼](examples/presentation.html)
+[線上範例](https://tsungyentsai.github.io/personal-visual-system/examples/presentation.html) · [查看原始碼](examples/presentation.html)
 
 ### 關係圖
 
@@ -38,9 +38,7 @@ Personal Visual System 把這些判斷整理成可重複提供的背景資料。
 
 用分組、位置與連線，區分發布、檢查和修正的路徑。
 
-[查看原始碼](examples/diagram.html)
-
-下載 repository 後即可在瀏覽器開啟範例；GitHub 頁面會顯示 HTML 原始碼。
+[線上範例](https://tsungyentsai.github.io/personal-visual-system/examples/diagram.html) · [查看原始碼](examples/diagram.html)
 
 ## 重複使用的是什麼
 
@@ -78,7 +76,7 @@ Personal Visual System 把這些判斷整理成可重複提供的背景資料。
 3. 產生作品，再實際渲染並檢查畫面。
 4. 同一個偏好反覆出現時，再更新規格。
 
-若要直接使用 CSS，依序載入 `tokens/tokens.css`、`styles/base.css`、`styles/patterns.css`，並保留字型的相對路徑。[單檔預覽](style-preview.html)也能離線開啟。
+若要直接使用 CSS，依序載入 `tokens/tokens.css`、`styles/base.css`、`styles/patterns.css`，並保留字型的相對路徑。[線上視覺參考](https://tsungyentsai.github.io/personal-visual-system/style-preview.html)也能以[單一檔案](style-preview.html)離線開啟。
 
 ## 專案內容
 

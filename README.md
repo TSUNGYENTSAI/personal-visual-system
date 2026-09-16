@@ -22,7 +22,7 @@ Personal Visual System turns those recurring judgments into reusable context. It
 
 Reading flow, clear hierarchy, and a single unboxed callout.
 
-[View source](examples/article.html)
+[Live example](https://tsungyentsai.github.io/personal-visual-system/examples/article.html) · [View source](examples/article.html)
 
 ### Presentation
 
@@ -30,7 +30,7 @@ Reading flow, clear hierarchy, and a single unboxed callout.
 
 Sequence becomes a process composition. This is one of five fixed 16:9 slides.
 
-[View source](examples/presentation.html)
+[Live example](https://tsungyentsai.github.io/personal-visual-system/examples/presentation.html) · [View source](examples/presentation.html)
 
 ### Diagram
 
@@ -38,9 +38,7 @@ Sequence becomes a process composition. This is one of five fixed 16:9 slides.
 
 Grouping, position, and connections distinguish publication from review and correction.
 
-[View source](examples/diagram.html)
-
-Download the repository to open the examples locally. GitHub displays HTML source.
+[Live example](https://tsungyentsai.github.io/personal-visual-system/examples/diagram.html) · [View source](examples/diagram.html)
 
 ## What is being reused?
 
@@ -81,7 +79,7 @@ For repository-aware agents such as Codex or Claude Code:
 3. Generate the artifact, then render and review it visually.
 4. Update the specification when the same preference repeatedly appears.
 
-For direct CSS use, load `tokens/tokens.css`, `styles/base.css`, then `styles/patterns.css`. Keep relative font paths intact. The [standalone preview](style-preview.html) also opens offline as one file.
+For direct CSS use, load `tokens/tokens.css`, `styles/base.css`, then `styles/patterns.css`. Keep relative font paths intact. The [live visual reference](https://tsungyentsai.github.io/personal-visual-system/style-preview.html) also opens offline as a [single file](style-preview.html).
 
 ## What's inside
 
