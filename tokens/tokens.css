@@ -1,0 +1,20 @@
+/* Generated from visual-style-guide.md; do not edit. */
+:root {
+  --canvas: #FCFCFA;
+  --text: #24302D;
+  --heading: #505E58;
+  --muted: #66706D;
+  --accent-text: #356B5B;
+  --accent-line: #5F8D7A;
+  --accent-fill: #DCE9E3;
+  --accent-surface: #EFF5F2;
+  --accent-border: #A8BFB2;
+  --secondary: #4B7191;
+  --secondary-text: #345A78;
+  --secondary-fill: #DFE8EF;
+  --secondary-border: #8DA6B9;
+  --neutral-fill: #ECEFED;
+  --neutral-surface: #F5F7F6;
+  --border: #CCD3D0;
+  --on-dark: #FFFFFF;
+}

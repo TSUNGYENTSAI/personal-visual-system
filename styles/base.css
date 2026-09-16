@@ -1,0 +1,47 @@
+/* Minimal web defaults; visual-style-guide.md owns the design rules. */
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/Lato-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/Lato-Bold.ttf') format('truetype');
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--canvas); }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--canvas);
+  font: 400 18px/1.6 Lato, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', Arial, sans-serif;
+  font-synthesis: none;
+}
+main { max-width: 1248px; padding: 64px; margin-inline: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font-size: 48px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em; }
+h2 { font-size: 28px; line-height: 1.2; color: var(--heading); }
+h3 { font-size: 20px; line-height: 1.35; }
+p + p { margin-top: 16px; }
+a { color: var(--accent-text); text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+p code { background: var(--neutral-fill); padding: 2px 4px; border-radius: 6px; }
+.eyebrow { color: var(--accent-text); font-size: 14px; letter-spacing: .12em; margin-bottom: 24px; }
+.intro { font-size: 20px; color: var(--muted); margin-top: 24px; max-width: 65ch; }
+.caption, figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 16px; }
+.page-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) { main { padding: 40px 32px; } }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  main { padding: 32px 20px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 24px; }
+  .intro { font-size: 18px; }
+}

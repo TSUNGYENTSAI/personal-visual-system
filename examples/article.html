@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Designing for the next retry · Article reference</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/patterns.css">
+  <style>
+    article { max-width: 760px; margin: auto; }
+    article > header { padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    article > section { margin-top: 40px; }
+    article > section > h2 { margin-bottom: 16px; }
+    article > aside, article > figure { margin-top: 32px; }
+    .comparison p { font-size: 17px; }
+    .article-figure { padding: 24px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .article-figure .flow > li { padding: 20px; }
+    .article-figure .flow h3 { font-size: 18px; }
+    @media (max-width:600px) { article > section { margin-top: 32px; } }
+  </style>
+</head>
+<body>
+<main><article>
+  <header>
+    <p class="eyebrow">FIELD NOTES / SYSTEM DESIGN</p>
+    <h1>Designing for<br>the next retry</h1>
+    <p class="intro">A reliable data pipeline makes the second attempt as deliberate as the first.</p>
+    <p class="caption">Technical article · Fictional design scenario · 4-minute read</p>
+  </header>
+  <section aria-labelledby="boundary">
+    <h2 id="boundary">Start with the recovery boundary</h2>
+    <p>Imagine a small service that receives daily sensor batches. Each batch is validated, transformed, and written to a shared dataset. A network interruption can leave the sender unsure whether the final write succeeded.</p>
+    <p>A retry is now part of normal operation. The design question is what the system remembers between attempts. A stable <code>batch_id</code> gives repeated deliveries one identity; a durable checkpoint records which boundary they crossed.</p>
+  </section>
+  <aside class="callout" aria-label="Design principle">
+    <h3>Make repetition safe</h3>
+    <p>A repeated request should converge on the same durable result. Keep the identifier stable across attempts.</p>
+  </aside>
+  <section aria-labelledby="paths">
+    <h2 id="paths">Two ways to handle uncertainty</h2>
+    <div class="comparison">
+      <section><h3>Replay the entire batch</h3><p>Keep orchestration simple. Deduplicate writes using a stable identifier, and accept that completed work may run again.</p></section>
+      <section><h3>Resume at a checkpoint</h3><p>Record progress at explicit boundaries. Reduce repeated work while taking on the cost of durable state and recovery logic.</p></section>
+    </div>
+  </section>
+  <section aria-labelledby="flow-title">
+    <h2 id="flow-title">Put the boundary in the flow</h2>
+    <p>Validate before admitting a batch to the main path. Store a checkpoint only after a durable write. An acknowledgment can be sent again without creating another record.</p>
+  </section>
+  <figure class="article-figure">
+    <ol class="flow" aria-label="Illustrative sequence">
+      <li><h3>Validate</h3><p>Check identity<br>and schema</p></li>
+      <li><h3>Write</h3><p>Commit once<br>per batch ID</p></li>
+      <li><h3>Acknowledge</h3><p>Confirm the<br>durable result</p></li>
+    </ol>
+    <figcaption>Figure 1. An illustrative success path. Retries reuse the same identity; invalid batches take a separate review path.</figcaption>
+  </figure>
+  <section aria-labelledby="measure">
+    <h2 id="measure">Measure recovery, not just throughput</h2>
+    <p>A fast happy path says little about an interrupted one. Observe how long a stalled batch takes to resume, whether duplicates remain visible, and whether an operator can trace the last durable step.</p>
+    <p>The appropriate checkpoint depends on the workload. Use the simplest boundary that preserves the required result, then test an interruption on either side of it.</p>
+  </section>
+  <footer class="page-footer">Article reference · <a href="../style-preview.html">Visual vocabulary</a> · <a href="../visual-style-guide.md">Specification</a></footer>
+</article></main>
+</body>
+</html>

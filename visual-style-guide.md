@@ -1,0 +1,188 @@
+# Visual style guide: warm white, soft green, gray blue
+
+Specification 1.0 · 2026-09-16 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
+
+This is a content-independent visual specification. Provide the complete file to an AI without requiring a particular framework or plugin. This guide owns the rules and exact values; HTML examples demonstrate how they look.
+
+## Quick instruction for an AI
+
+Use a light, restrained, low-saturation visual language with clear structure. Use warm white `#FCFCFA`, body text `#24302D`, and secondary text `#66706D`. Deep green `#356B5B` establishes emphasis; soft green `#5F8D7A` marks connections; pale green `#EFF5F2` groups primary information. Introduce gray blue only to distinguish a secondary category. Prefer Lato for Latin text and Noto Sans TC for Traditional Chinese; disclose system font fallback. Use thin borders, 6–8 px radii, generous whitespace, and clear type hierarchy. Establish one focal point per region. Organize through spacing and alignment before adding containers. Avoid gradients, neon, glass effects, and heavy shadows. Use a fixed 16:9 canvas for slides and responsive layouts with separate type sizes for web pages. Preserve the task's content and meaning; never import demo claims. Check fonts, overflow, contrast, and narrow screens before delivery.
+
+## 1. Identity and content boundaries
+
+| Aspect | Rule |
+| --- | --- |
+| Character | Quiet, clear, ordered; alignment, hierarchy, and relationships carry emphasis |
+| Visual field | Predominantly warm white; green for focus, gray for supporting information, blue for a distinct secondary category |
+| Decoration | Must serve information; do not add icons, cards, color blocks, or background patterns to fill space |
+| Content | Topic, sections, page count, people, and data belong to the new task |
+| Stable rules | Exact palette, restrained saturation, type hierarchy, small radii, consistent color roles |
+| Adaptable choices | Columns, density, category meanings, type scale, and whitespace adapt to the medium |
+
+The baseline identity consists of the palette, Lato, a 1600 × 900 slide canvas, thin borders, and small radii. Semantic token names, CJK fallbacks, web sizing, the spacing scale, interaction rules, and contrast targets are cross-medium recommendations. This distinction preserves which values are fixed and which choices should adapt; it does not imply a universal template.
+
+Maintain this personal specification independently. Public examples use fictional, generic content. Do not import employer branding, logos, CSS, templates, internal prompts, screenshots, proprietary names, or confidential data. Never treat demonstration text or numbers as the user's achievements. Preserve supplied facts, uncertainty, and semantic relationships.
+
+## 2. Color: choose the role before the color
+
+The following block is the canonical machine-readable palette. Edit values here, then run `python3 tools/generate_tokens.py`. Keys map directly to CSS custom properties such as `--accent-text`.
+
+<!-- style-tokens:start -->
+```json
+{
+  "canvas": "#FCFCFA",
+  "text": "#24302D",
+  "heading": "#505E58",
+  "muted": "#66706D",
+  "accent-text": "#356B5B",
+  "accent-line": "#5F8D7A",
+  "accent-fill": "#DCE9E3",
+  "accent-surface": "#EFF5F2",
+  "accent-border": "#A8BFB2",
+  "secondary": "#4B7191",
+  "secondary-text": "#345A78",
+  "secondary-fill": "#DFE8EF",
+  "secondary-border": "#8DA6B9",
+  "neutral-fill": "#ECEFED",
+  "neutral-surface": "#F5F7F6",
+  "border": "#CCD3D0",
+  "on-dark": "#FFFFFF"
+}
+```
+<!-- style-tokens:end -->
+
+| Role | Background | Text / line | Application |
+| --- | --- | --- | --- |
+| Page | `canvas` | `text`, `heading`, `muted` | Warm white dominates; do not lower body-text opacity |
+| Primary group | `accent-surface` | `text` or `accent-text`; `accent-border` | Process, key summary, or primary category |
+| Core / selected item | `accent-fill` | `accent-text`; `accent-line` | One emphasis level above a normal group; add a label or selection indicator |
+| Secondary category | `secondary-fill` | `secondary-text`; `secondary-border` | Only when a category distinction is needed |
+| Neutral group | `neutral-surface` or `neutral-fill` | `text`, `muted`; `border` | Inputs, context, or supporting information |
+| Primary web action | `accent-text` | `on-dark` | One primary action per region |
+| Connections / charts | `canvas` | `accent-line` | Relationships and data; use `accent-text` for small text |
+
+Build hierarchy first with warm white, dark text, and gray rules. Add a green focal point, then blue only if another category requires it. Most pages need only one accent family. Keep the category mapping consistent throughout an artifact; green can mean a primary system, blue a secondary analytical path, and gray context, but these meanings depend on the task.
+
+Green does not automatically mean success; blue does not automatically mean a link. Label success, failure, and warning explicitly. If additional status colors are necessary, document their purpose and scope. Do not use white text on soft green or pale blue, or pale text on warm white. Low saturation belongs in fills, not illegible body text.
+
+Use an internal contrast target of at least 4.5:1 for ordinary text against its actual background. Reserve `muted` for warm white or very light surfaces; on stronger fills use `text` or the corresponding dark category text. Pale borders group information; they must not be the only way to identify an essential control.
+
+## 3. Typography and hierarchy
+
+Lato Regular 400 and Bold 700 are the baseline Latin weights. Light and Italic are optional, not required. The baseline slide scale uses a 45 px title, 27–30 px body, and 20–23 px captions on a 1600 × 900 canvas; composition can vary by slide.
+
+```css
+font-family: Lato, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+```
+
+Lato covers Latin text and numbers; later fonts cover Traditional Chinese. Noto Sans TC is not bundled. For identical CJK rendering across machines, supply appropriately licensed fonts and verify that they load. The reference examples bundle the existing Lato Regular and Bold fonts with their original font license in `assets/fonts/`; the standalone preview embeds them and their license.
+
+| Level | Slides: 1600 × 900 | Web: desktop / mobile | Weight / purpose |
+| --- | --- | --- | --- |
+| Page title | 45 px | 40–48 / 30–36 px | 400; main topic |
+| Section heading | 30–36 px | 24–28 / 22–24 px | 700; section hierarchy |
+| Component heading | 27–30 px | 18–20 px | 700; short label |
+| Body | 27–30 px | 18 / 16–18 px | 400; main information |
+| Caption / support | 20–23 px | 14–16 px | 400; never the sole location of essential information |
+| Key number | 50–80 px; up to 96 px if needed | 40–56 px | 700; include label, unit, scope, and context |
+
+Use heading line-height around 1.2 and slide body line-height 1.35–1.45. Web prose, including CJK, can use 1.6; short labels may be tighter. Centered slide titles and wider Latin tracking are optional. Align web prose and navigation left. Do not transfer 3 px English title tracking directly to Chinese.
+
+Bold only key terms, headings, and numbers. Do not make whole pages bold or create hierarchy by fading text. If content does not fit, rearrange it, change columns, or discuss splitting pages. Never silently delete, truncate, or shrink text below the specified scale.
+
+## 4. Spacing, borders, and shape
+
+| Property | Recommendation | Boundary |
+| --- | --- | --- |
+| Web spacing scale | 4, 8, 12, 16, 24, 32, 48, 64 px | Equal relationships use equal spacing |
+| Slide safe area | 65–80 px left/right; about 45–65 px top/bottom | Reserve title and page-number areas |
+| Slide column gap | 24–60 px | Adjust to relationship strength; web scale is not mandatory |
+| Web content width | About 1120 px maximum; prose around 60–70 Latin characters | At least 20 px side padding on mobile |
+| Container padding | Web 20–24 px; slides 18–28 px | Give text room inside the boundary |
+| Radius | 6–8 px | Small and consistent; avoid pill-shaped content containers |
+| Normal border | 1 px, `border` or a category border | Quiet grouping, not the focal point |
+| Accent / connector | About 2 px; local side accent 3–4 px | No thick frame around the entire page |
+| Shadow | None by default | A slide viewer's outer shadow is not part of the slide design |
+
+Use whitespace, alignment, and rules first. Add containers only for a meaningful boundary, a color role, or interaction. Avoid nested layers of cards.
+
+## 5. Patterns and composition grammar
+
+Choose a structure by the relationship in the content, then apply the visual language. A pattern is a useful structure, not a mandatory template.
+
+| Meaning | Structure | What to preserve |
+| --- | --- | --- |
+| Sequence | Ordered steps or a directed flow | Actual order and dependencies |
+| Comparison | Parallel, aligned regions or a table | Shared criteria, units, and equivalent emphasis |
+| Evidence | Figure or screenshot as the primary visual object | Legibility, aspect ratio, caption, source, and limitations |
+| Metric | Number with label, unit, scope, and context | Meaning of the measurement, not just its magnitude |
+| Hierarchy | Typography, spacing, and grouping | Parent–child relationships and reading order |
+| Narrative prose | Natural reading flow with section breaks | Argument and continuity; no box per paragraph |
+| Branch / feedback | Labeled connectors and explicit paths | Direction, conditions, and real loop semantics |
+
+### Text and callouts
+
+Place ordinary prose directly on the canvas. A summary can use a 3 px green left rule, 20–24 px padding, and a deep-green heading; a fill is optional. Keep one first-seen focus per region.
+
+### Processes and relationship diagrams
+
+Use `neutral-surface` for inputs, `accent-surface` for main steps, and `secondary-fill` only for a distinct category. Connectors use `accent-line`, clear direction, and endpoints at node edges. Never route an arrow through text. Prefer a short heading plus one supporting line; align parallel items. Draw branches and loops according to the true relationship, not the available layout.
+
+### Tables and comparisons
+
+Use `neutral-surface` for table headers with dark text and an optional 2 px green top rule. Separate rows with 1 px gray rules. Align text left, values right, and keep units consistent within a column. Remove vertical gridlines and surplus fills before checking whether comparisons remain clear. Parallel prose can use aligned headings and whitespace without enclosing boxes.
+
+### Charts and metrics
+
+Use soft green for one series; add gray blue or neutral gray for additional series. Use dark labels and name series directly instead of relying only on color or legends. Keep gridlines pale. Preserve real data scales, units, and sources. Explicitly label fictional values and illustrative charts; they must never look like actual reported outcomes.
+
+### Images and captions
+
+Preserve aspect ratio. Do not stretch images or tint photographs green. Use `contain` for product screenshots and information graphics to avoid cutting off text. Crop only decorative photography when appropriate. Align figures with nearby text and put a caption or source below.
+
+### Web interaction
+
+Use deep green with white text for primary actions; hover can use the body-text color. Secondary buttons use transparent fill, deep-green text, and a deep-green border. Underline links. Keyboard focus uses a 2 px deep-green outline with 3 px offset; never remove visible focus. Aim for controls at least 44 px high. Indicate selection through text, an icon, or semantic attributes as well as fill. Default to no animation; when needed, keep transitions brief and respect reduced-motion preferences.
+
+## 6. Adapting across media
+
+**Slides:** use a fixed 1600 × 900 canvas, 16:9. Converting to 1920 × 1080 multiplies all sizes, spacing, lines, and coordinates by 1.2; this is canvas scaling, not px-to-pt conversion. A viewer may scale the whole slide proportionally. Inspect every final slide after export. Use fewer ideas and a stronger focal point than a reading page. Process, comparison, evidence, and conclusion slides should have different compositions.
+
+**Web and articles:** reuse colors, type relationships, and patterns with web sizes. Two or three columns may become one column in reading order. Flows may turn vertical. Wide tables or diagrams may use a clearly labeled, keyboard-accessible local scroll region. Do not shrink an entire slide into a mobile article or reduce text size to hide overflow.
+
+**Diagrams:** position, grouping, and labeled connections carry meaning. Keep labels readable; if a diagram cannot reflow without changing its topology, provide local scrolling and an equivalent textual explanation.
+
+**Dark mode:** this version defines only a light theme. Define and verify new pairings for a dark theme; do not invert the palette automatically.
+
+## 7. Preferred choices and failure modes
+
+| Situation | Prefer | Avoid |
+| --- | --- | --- |
+| Three peer concepts | Shared pale surfaces, alignment, and type; emphasize real differences | A different saturated color and radius for each item |
+| Primary / secondary hierarchy | Type size, whitespace, and selective deep green | Every heading, border, and number made equally heavy |
+| Soft colors | Light backgrounds with dark text | Pale-green text on warm white or white on soft green |
+| Too much content | Recompose, grow a web region, or discuss another slide | Silent deletion, clipping, or illegible shrinking |
+| Reusing the system | Color roles, type proportions, lines, and spacing | Copying demo titles, identities, projects, or outcome numbers |
+
+## 8. Delivery checks
+
+- Use this file's palette; explain the function and scope of any additional color.
+- Keep category meanings and hierarchy consistent. Pair necessary color semantics with text or shape.
+- Verify actual font loading, CJK glyphs, and weights; disclose fallback.
+- Check clipping, overlap, truncation, image proportions, and arrows crossing text.
+- Measure ordinary text against its actual background using the contrast target.
+- Inspect web layouts at approximately 1440, 768, and 390 px; no document-wide horizontal overflow.
+- Test keyboard focus, hover, selected state, and action results wherever interactive; static elements must not pretend to be controls.
+- Review every slide at the final canvas size and with final fonts. Clearly label fictional data.
+- Confirm that the structure reflects the content's meaning and that containers serve a purpose.
+
+## 9. Using and maintaining the specification
+
+Provide this entire guide with the task's content. Choose relevant examples as visual references, never as content or layout requirements. See [README.md](README.md) for a copyable prompt and workflow.
+
+- [style-preview.html](style-preview.html) is a self-contained, offline visual reference with embedded Lato and its font license. Its layout is maintained directly; the token generator synchronizes its marked palette and swatch labels.
+- [tokens/tokens.json](tokens/tokens.json) and [tokens/tokens.css](tokens/tokens.css) are generated from the JSON block above. Do not edit them by hand. Only colors are machine-readable in v0.1; numeric typography and spacing guidance remains in this guide.
+- [styles/base.css](styles/base.css) and [styles/patterns.css](styles/patterns.css) are minimal reference implementations. Fix shared behavior there, medium-specific composition in the relevant example, and design rules here.
+- Run `python3 tools/generate_tokens.py`, then `python3 tools/validate.py` after changes. Refresh affected screenshots after visual review; static screenshots are not automatically rebuilt or checked for freshness.
+- Screenshots are actual browser renders. The overview combines an article excerpt, a full process slide, and the diagram. The presentation image combines full slides. These compositions do not change the underlying examples.
+- English is canonical; keep the Traditional Chinese README aligned without maintaining a second specification. New visual judgments should enter this guide after repeated real use.

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Designing a reliable data pipeline · Presentation reference</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/patterns.css">
+  <style>
+    body { background: var(--neutral-fill); }
+    main { max-width: 1680px; padding: 40px; }
+    .viewer-note { font-size: 16px; margin-bottom: 24px; }
+    .slide-frame { aspect-ratio: 16/9; width: 100%; margin-bottom: 32px; }
+    .slide { width: 1600px; height: 900px; padding: 64px 80px; position: relative; background: var(--canvas); transform: scale(var(--scale, 1)); transform-origin: top left; font-size: 30px; line-height: 1.4; }
+    .slide h1, .slide h2 { font-size: 45px; font-weight: 400; line-height: 1.2; color: var(--heading); }
+    .slide h3 { font-size: 30px; line-height: 1.25; }
+    .slide .eyebrow { font-size: 20px; margin-bottom: 28px; }
+    .slide .caption { font-size: 22px; }
+    .slide footer { position: absolute; left: 80px; right: 80px; bottom: 48px; display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 16px; font-size: 20px; color: var(--muted); }
+    .opening { display: grid; grid-template-columns: 1.25fr 1fr; gap: 60px; align-items: center; margin-top: 108px; }
+    .opening h1 { margin-bottom: 32px; }
+    .opening p { max-width: 28ch; }
+    .thesis { border-left: 3px solid var(--accent-line); padding-left: 40px; }
+    .thesis strong { display: block; color: var(--accent-text); font-size: 72px; line-height: 1.2; margin-bottom: 24px; }
+    .slide .flow { margin-top: 112px; gap: 48px; }
+    .slide .flow > li { padding: 28px; min-height: 234px; }
+    .slide .flow > li + li::before { left: -36px; }
+    .slide .flow p { font-size: 27px; }
+    .step { display: block; margin-bottom: 24px; color: var(--accent-text); font-size: 23px; }
+    .takeaway { margin-top: 56px; max-width: 65ch; }
+    .slide .comparison { margin-top: 80px; gap: 60px; }
+    .slide .comparison > section { padding-top: 32px; }
+    .slide .comparison h3 { margin-bottom: 24px; }
+    .slide .comparison p { max-width: 29ch; }
+    .tradeoff { margin-top: 40px; font-size: 27px; color: var(--heading); }
+    .evidence { display: grid; grid-template-columns: .8fr 1.5fr; gap: 60px; align-items: center; margin-top: 72px; }
+    .slide .metric dd { font-size: 96px; margin-top: 16px; }
+    .slide .metric dt { font-size: 27px; }
+    .chart { border-left: 1px solid var(--border); padding-left: 40px; }
+    .bar-row { margin-bottom: 28px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 27px; margin-bottom: 12px; }
+    .bar-track { width: 100%; height: 44px; background: var(--neutral-fill); }
+    .bar { height: 100%; background: var(--accent-line); }
+    .bar.before { background: var(--secondary); }
+    .axis { display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); }
+    .conclusion { margin-top: 88px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .conclusion > p { color: var(--accent-text); font-size: 52px; line-height: 1.2; font-weight: 700; max-width: 18ch; }
+    .checkpoints { list-style: none; margin: 0; padding: 0; }
+    .checkpoints li { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .checkpoints span { color: var(--accent-text); margin-right: 24px; font-size: 23px; }
+    @media (max-width:600px) { main { padding: 20px; } .slide .comparison { grid-template-columns: 1fr 1fr; } .slide .flow { flex-direction: row; } .slide .flow > li + li::before { content: '→'; left: -36px; top: 50%; transform: translateY(-50%); } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="viewer-note">Presentation reference · Five fixed 1600 × 900 slides, scaled to fit · Fictional scenario</p>
+  <div class="slide-frame"><section class="slide" id="slide-1" aria-labelledby="title-1">
+    <p class="eyebrow">SYSTEM DESIGN / 01</p>
+    <div class="opening">
+      <div><h1 id="title-1">Designing a reliable<br>data pipeline</h1><p>Make each boundary visible.<br>Make every retry deliberate.</p></div>
+      <div class="thesis"><strong>Expect<br>another attempt.</strong><p>Recovery belongs in the design from the start.</p></div>
+    </div>
+    <footer><span>Illustrative architecture · No production claims</span><span>01 / 05</span></footer>
+  </section></div>
+  <div class="slide-frame"><section class="slide" id="slide-2" aria-labelledby="title-2">
+    <p class="eyebrow">PROCESS / 02</p><h2 id="title-2">Three boundaries. One traceable path.</h2>
+    <ol class="flow" aria-label="Pipeline sequence">
+      <li><span class="step">01 / ADMISSION</span><h3>Validate</h3><p>Check the schema.<br>Keep a stable batch ID.</p></li>
+      <li><span class="step">02 / DURABILITY</span><h3>Write</h3><p>Commit the result.<br>Record a checkpoint.</p></li>
+      <li><span class="step">03 / CONFIRMATION</span><h3>Acknowledge</h3><p>Report durable state.<br>Allow safe repetition.</p></li>
+    </ol>
+    <p class="takeaway">An interruption should leave a known place to resume.</p>
+    <footer><span>Success path · Invalid batches follow a separate review path</span><span>02 / 05</span></footer>
+  </section></div>
+  <div class="slide-frame"><section class="slide" id="slide-3" aria-labelledby="title-3">
+    <p class="eyebrow">COMPARISON / 03</p><h2 id="title-3">Choose what the system remembers.</h2>
+    <div class="comparison">
+      <section><h3>Replay the whole batch</h3><p>Use a stable identity to make repeated writes safe.</p><p class="tradeoff">Less orchestration state.<br>More repeated work.</p></section>
+      <section><h3>Resume from a checkpoint</h3><p>Store progress at an explicit durable boundary.</p><p class="tradeoff">Less repeated work.<br>More recovery logic.</p></section>
+    </div>
+    <p class="takeaway">Choose the simplest approach that preserves the required result.</p>
+    <footer><span>Compare the same criteria: stored state and repeated work</span><span>03 / 05</span></footer>
+  </section></div>
+  <div class="slide-frame"><section class="slide" id="slide-4" aria-labelledby="title-4">
+    <p class="eyebrow">EVIDENCE / 04 · FICTIONAL DATA</p><h2 id="title-4">Measure the interrupted path.</h2>
+    <div class="evidence">
+      <div><dl class="metric"><dt>Median recovery time</dt><dd>4 min</dd></dl><p class="caption">Checkpoint scenario<br>20 simulated interruptions</p></div>
+      <figure class="chart" aria-label="Fictional median recovery times: full replay 12 minutes, checkpoint 4 minutes, on a zero-to-12-minute scale">
+        <div class="bar-row"><div class="bar-label"><span>Full replay</span><strong>12 min</strong></div><div class="bar-track"><div class="bar before" style="width:100%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Checkpoint</span><strong>4 min</strong></div><div class="bar-track"><div class="bar" style="width:33.333333%"></div></div></div>
+        <div class="axis"><span>0</span><span>6</span><span>12 minutes</span></div>
+        <figcaption class="caption">Invented values for this visual example.<br>Equal workload; 20 simulated interruptions per scenario.</figcaption>
+      </figure>
+    </div>
+    <footer><span>Illustration only · No benchmark or measured outcome is claimed</span><span>04 / 05</span></footer>
+  </section></div>
+  <div class="slide-frame"><section class="slide" id="slide-5" aria-labelledby="title-5">
+    <p class="eyebrow">NEXT STEP / 05</p><h2 id="title-5">Test the boundary before adding machinery.</h2>
+    <div class="conclusion"><p>Start with one<br>safe retry.</p><ol class="checkpoints"><li><span>01</span>Name the durable result.</li><li><span>02</span>Interrupt the write.</li><li><span>03</span>Repeat the same request.</li><li><span>04</span>Verify one consistent outcome.</li></ol></div>
+    <footer><span>One visual language · A different composition for each relationship</span><span>05 / 05</span></footer>
+  </section></div>
+  <p class="viewer-note"><a href="../visual-style-guide.md">Visual specification</a> · <a href="../style-preview.html">Visual vocabulary</a></p>
+</main>
+<script>
+  // Scale the fixed canvas; never reflow or reduce individual slide text.
+  const frames = document.querySelectorAll('.slide-frame');
+  const resize = new ResizeObserver(entries => {
+    for (const entry of entries) entry.target.style.setProperty('--scale', entry.contentRect.width / 1600);
+  });
+  frames.forEach(frame => resize.observe(frame));
+</script>
+</body>
+</html>
