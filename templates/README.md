@@ -4,7 +4,7 @@
 
 Copy `presentation.html` to start a new deck. It is a standalone HTML file with embedded Lato Regular/Bold, inline CSS, diagrams, and a small slide viewer. No installation or build step is required. The font's original SIL OFL 1.1 text is embedded in `#font-license`; CJK characters use the documented system font fallback.
 
-The template preserves a 1600 × 900 canvas and a set of layouts developed through actual use. All slide text, diagrams, notes, questions, and source fields are editing prompts. They are not research, measured results, or personal experience. The five-slide [presentation example](../examples/presentation.html) remains a compact demonstration; this file is the reusable starting point.
+The template preserves a 1600 × 900 canvas and a set of layouts developed through actual use. All slide text, diagrams, notes, questions, and source fields are editing prompts. They are not research, measured results, or personal experience. The [presentation example](../examples/presentation.html) opens this same template. Edit this file as the single source for the reusable deck.
 
 ## Make a deck
 

@@ -14,7 +14,7 @@ Personal Visual System turns those recurring judgments into reusable context. It
 
 ## One visual language, different composition
 
-**Consistency of visual language does not require consistency of layout.** These examples use fictional pipeline content to show how the same rules adapt across media. Each preview highlights one composition; the HTML contains the full example.
+**Consistency of visual language does not require consistency of layout.** These examples use fictional scenarios and neutral editing prompts to show how the same rules adapt across media. Each preview highlights one composition; the HTML contains the full example.
 
 ### Article
 
@@ -26,11 +26,11 @@ Reading flow, clear hierarchy, and a single unboxed callout.
 
 ### Presentation
 
-![A single 16:9 slide arranging Validate, Write, and Acknowledge as an ordered process](assets/examples/presentation.png)
+![A single 16:9 template slide connecting Observe, Adjust, Check, and Use in a feedback loop](assets/examples/presentation.png)
 
-Sequence becomes a process composition. This is one of five fixed 16:9 slides.
+Feedback becomes a four-stage loop. The reusable 16:9 deck includes speaker notes and an appendix.
 
-[Live example](https://tsungyentsai.github.io/personal-visual-system/examples/presentation.html) · [View source](examples/presentation.html)
+[Live example](https://tsungyentsai.github.io/personal-visual-system/examples/presentation.html) · [View source](templates/presentation.html)
 
 ### Diagram
 
@@ -89,7 +89,7 @@ For direct CSS use, load `tokens/tokens.css`, `styles/base.css`, then `styles/pa
 - `AGENTS.md` — agent workflow
 - `tokens/` — generated JSON and CSS palette
 - `styles/` — minimal reference CSS
-- `examples/` — article, presentation, and diagram implementations
+- `examples/` — article and diagram implementations, plus the presentation entry point
 - `templates/` — reusable HTML presentation and editing guide
 - `assets/examples/` — three README previews
 - `tools/` — token generation and validation

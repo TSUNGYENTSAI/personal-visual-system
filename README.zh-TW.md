@@ -14,7 +14,7 @@ Personal Visual System 把這些反覆出現的判斷整理成可以重複交給
 
 ## 同一套視覺語言，不同的構圖
 
-**視覺語言一致，版面不必相同。** 以下用虛構的資料管線情境，展示同一套規則如何適應不同媒介。每張預覽只呈現一種構圖，完整範例保留在 HTML 中。
+**視覺語言一致，版面不必相同。** 以下用虛構情境與中性編輯提示，展示同一套規則如何適應不同媒介。每張預覽只呈現一種構圖，完整範例保留在 HTML 中。
 
 ### 文章
 
@@ -26,11 +26,11 @@ Personal Visual System 把這些反覆出現的判斷整理成可以重複交給
 
 ### 投影片
 
-![單張 16:9 投影片，依序呈現驗證、寫入與確認三個步驟](assets/examples/presentation.png)
+![單張 16:9 模板投影片，以觀察、調整、檢查與使用形成四步回饋迴圈](assets/examples/presentation.png)
 
-把順序表達成流程。這是五張固定 16:9 投影片中的一張。
+用四步流程與回饋連線表達持續改善。模板含講稿與附錄，可挑選需要的版型。
 
-[線上範例](https://tsungyentsai.github.io/personal-visual-system/examples/presentation.html) · [查看原始碼](examples/presentation.html)
+[線上範例](https://tsungyentsai.github.io/personal-visual-system/examples/presentation.html) · [查看原始碼](templates/presentation.html)
 
 ### 關係圖
 
@@ -86,7 +86,7 @@ Personal Visual System 把這些反覆出現的判斷整理成可以重複交給
 - `AGENTS.md` — agent 工作指引
 - `tokens/` — 產生的 JSON 與 CSS 色票
 - `styles/` — 精簡參考 CSS
-- `examples/` — 文章、投影片與關係圖實作
+- `examples/` — 文章、關係圖實作與簡報入口
 - `templates/` — 可重用的 HTML 簡報與編輯說明
 - `assets/examples/` — 三張 README 預覽圖
 - `tools/` — 色票產生與驗證工具
