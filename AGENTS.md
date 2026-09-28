@@ -16,6 +16,8 @@ Preserve supplied content and meaning. Do not invent claims or copy fictional de
 
 Use the guide's warm-white canvas, restrained green emphasis, and gray blue only for secondary differentiation. Use dark readable text, Lato with documented CJK fallbacks, thin borders, 6–8 px radii, and whitespace before containers. Avoid excessive cards, gradients, neon, glass effects, and heavy shadows. Use responsive web composition and a fixed 16:9 slide canvas with their respective type scales.
 
+For reusable HTML decks, read `templates/README.md` and copy `templates/presentation.html`. Select layouts by meaning; replace visible placeholders and all hidden notes, source data, and metadata. Keep slide IDs and notes aligned. Do not overwrite the template with task-specific content.
+
 ## Changes and validation
 
 Edit palette values only in the marked JSON block in the guide. Run `python3 tools/generate_tokens.py` to update JSON, CSS, and the standalone preview's palette. Preserve embedded fonts and their license. Keep both READMEs aligned. Do not introduce frameworks, build tooling, or duplicate documentation without a concrete need.

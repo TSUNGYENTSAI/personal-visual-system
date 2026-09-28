@@ -79,6 +79,8 @@ For repository-aware agents such as Codex or Claude Code:
 3. Generate the artifact, then render and review it visually.
 4. Update the specification when the same preference repeatedly appears.
 
+For a reusable HTML deck, copy [`templates/presentation.html`](templates/presentation.html) and follow the [template guide](templates/README.md) ([live preview](https://tsungyentsai.github.io/personal-visual-system/templates/presentation.html)). It includes editable layouts, speaker notes, an appendix, navigation, and print modes; all content is neutral editing guidance.
+
 For direct CSS use, load `tokens/tokens.css`, `styles/base.css`, then `styles/patterns.css`. Keep relative font paths intact. The [live visual reference](https://tsungyentsai.github.io/personal-visual-system/style-preview.html) also opens offline as a [single file](style-preview.html).
 
 ## What's inside
@@ -88,6 +90,7 @@ For direct CSS use, load `tokens/tokens.css`, `styles/base.css`, then `styles/pa
 - `tokens/` — generated JSON and CSS palette
 - `styles/` — minimal reference CSS
 - `examples/` — article, presentation, and diagram implementations
+- `templates/` — reusable HTML presentation and editing guide
 - `assets/examples/` — three README previews
 - `tools/` — token generation and validation
 

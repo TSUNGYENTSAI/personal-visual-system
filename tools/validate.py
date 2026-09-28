@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode = True
 from generate_tokens import ROOT, load_tokens, json_text, css_text, preview_text
+from validate_template import validate_template
 
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
@@ -74,12 +75,14 @@ def main():
     required = ['visual-style-guide.md', 'README.md', 'README.zh-TW.md', 'AGENTS.md',
                 'tokens/tokens.json', 'tokens/tokens.css', 'styles/base.css', 'styles/patterns.css',
                 'style-preview.html', 'assets/fonts/Lato-Regular.ttf', 'assets/fonts/Lato-Bold.ttf', 'assets/fonts/OFL.txt']
+    required += ['templates/presentation.html', 'templates/README.md']
     required += [f'examples/{name}.html' for name in ('article', 'presentation', 'diagram')]
     required += [f'assets/examples/{name}.png' for name in ('article', 'presentation', 'diagram')]
     for name in required:
         check((ROOT / name).is_file(), f'missing {name}')
     try:
         tokens = load_tokens()
+        errors.extend(validate_template(ROOT, tokens))
         check((ROOT / 'tokens/tokens.json').read_text() == json_text(tokens), 'generated JSON differs from guide; regenerate')
         check((ROOT / 'tokens/tokens.css').read_text() == css_text(tokens), 'generated CSS differs from guide; regenerate')
         preview = (ROOT / 'style-preview.html').read_text()

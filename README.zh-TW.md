@@ -76,6 +76,8 @@ Personal Visual System 把這些反覆出現的判斷整理成可以重複交給
 3. 產生作品，再實際渲染並檢查畫面。
 4. 同一個偏好反覆出現時，再更新規格。
 
+若要沿用簡報版型，複製 [`templates/presentation.html`](templates/presentation.html)，並閱讀[模板使用說明](templates/README.md)（[線上預覽](https://tsungyentsai.github.io/personal-visual-system/templates/presentation.html)）。模板保留可編輯版型、講稿、附錄、導覽與列印功能，內容皆為中性編輯提示。
+
 若要直接使用 CSS，依序載入 `tokens/tokens.css`、`styles/base.css`、`styles/patterns.css`，並保留字型的相對路徑。[線上視覺參考](https://tsungyentsai.github.io/personal-visual-system/style-preview.html)也能以[單一檔案](style-preview.html)離線開啟。
 
 ## 專案內容
@@ -85,6 +87,7 @@ Personal Visual System 把這些反覆出現的判斷整理成可以重複交給
 - `tokens/` — 產生的 JSON 與 CSS 色票
 - `styles/` — 精簡參考 CSS
 - `examples/` — 文章、投影片與關係圖實作
+- `templates/` — 可重用的 HTML 簡報與編輯說明
 - `assets/examples/` — 三張 README 預覽圖
 - `tools/` — 色票產生與驗證工具
 
