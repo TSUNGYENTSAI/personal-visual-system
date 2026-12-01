@@ -44,6 +44,7 @@ Grouping, position, and connections distinguish publication from review and corr
 
 - **Tokens:** exact color values, plus typography, spacing, and border rules. v0.1 exports colors as JSON and CSS.
 - **Visual patterns:** flows, comparisons, metrics, tables, figures, and callouts.
+- **Components:** labels, navigation, dated indexes, timelines, disclosures, related links, quotes, and code, distilled from real reading and personal-site use.
 - **Composition grammar:** rules for choosing structure from meaning. Align comparisons, connect sequences, give evidence room, and keep prose in a natural reading flow.
 
 The [visual style guide](visual-style-guide.md) is the source of truth. Start with the specification and the content's relationships; reuse its rules without copying a screenshot's layout. A palette or CSS theme alone cannot make those decisions.

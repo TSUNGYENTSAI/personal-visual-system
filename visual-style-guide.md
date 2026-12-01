@@ -1,6 +1,6 @@
 # Visual style guide: warm white, soft green, gray blue
 
-Specification 1.1 · 2026-12-01 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
+Specification 1.2 · 2026-12-01 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
 
 This is a content-independent visual specification. Provide the complete file to an AI without requiring a particular framework or plugin. This guide owns the rules and exact values; HTML examples demonstrate how they look.
 
@@ -85,9 +85,10 @@ Lato covers Latin text and numbers; later fonts cover Traditional Chinese. Noto 
 | Component heading | 27–30 px | 18–20 px | 700; short label |
 | Body | 27–30 px | 18 / 16–18 px | 400; main information |
 | Caption / support | 20–23 px | 14–16 px | 400; never the sole location of essential information |
+| Label / meta | 20–22 px | 12–14 px | 400 or 700; kickers, dates, and metadata only; never descriptive sentences |
 | Key number | 50–80 px; up to 96 px if needed | 40–56 px | 700; include label, unit, scope, and context |
 
-Use heading line-height around 1.2 and slide body line-height 1.35–1.45. Web prose, including CJK, can use 1.6; short labels may be tighter. Centered slide titles and wider Latin tracking are optional. Align web prose and navigation left. Do not transfer 3 px English title tracking directly to Chinese.
+Use heading line-height around 1.2 and slide body line-height 1.35–1.45. Web prose, including CJK, can use 1.6; short labels may be tighter. Centered slide titles and wider Latin tracking are optional. Align web prose and navigation left. Do not transfer 3 px English title tracking directly to Chinese. Uppercase Latin labels may use 0.06–0.12 em tracking; Chinese labels use none. Dates and numbers in lists use tabular figures. Lato Italic is not bundled; do not rely on italic for meaning.
 
 Bold only key terms, headings, and numbers. Do not make whole pages bold or create hierarchy by fading text. If content does not fit, rearrange it, change columns, or discuss splitting pages. Never silently delete, truncate, or shrink text below the specified scale.
 
@@ -98,9 +99,10 @@ Bold only key terms, headings, and numbers. Do not make whole pages bold or crea
 | Web spacing scale | 4, 8, 12, 16, 24, 32, 48, 64 px | Equal relationships use equal spacing |
 | Slide safe area | 65–80 px left/right; about 45–65 px top/bottom | Reserve title and page-number areas |
 | Slide column gap | 24–60 px | Adjust to relationship strength; web scale is not mandatory |
-| Web content width | About 1120 px maximum; prose around 60–70 Latin characters | At least 20 px side padding on mobile |
+| Web content width | About 1120 px maximum; prose around 60–70 Latin characters (about 760 px) | At least 20 px side padding on mobile |
+| Web breakpoints | 960 px and 640 px | At or below 960 px: sidebars move to the top and columns reduce; at or below 640 px: one column and 20 px gutters |
 | Container padding | Web 20–24 px; slides 18–28 px | Give text room inside the boundary |
-| Radius | 6–8 px | Small and consistent; avoid pill-shaped content containers |
+| Radius | 6–8 px | Applies to cards, figures, and code blocks alike; avoid pill-shaped content containers |
 | Normal border | 1 px, `border` or a category border | Quiet grouping, not the focal point |
 | Accent / connector | About 2 px; local side accent 3–4 px | No thick frame around the entire page |
 | Shadow | None by default | A slide viewer's outer shadow is not part of the slide design |
@@ -145,7 +147,27 @@ Preserve aspect ratio. Do not stretch images or tint photographs green. Use `con
 
 Use deep green with white text for primary actions; hover can use the body-text color. Secondary buttons use transparent fill, deep-green text, and a deep-green border. Inline text links use `secondary-text` with a 1 px underline and 4 px offset; on hover they turn `accent-text` with a 2 px underline. Navigation and footer links may use `muted` without an underline at rest, provided hover and focus are visible. Keyboard focus uses a 2 px deep-green outline with 3 px offset; never remove visible focus. Aim for controls at least 44 px high. Indicate selection through text, an icon, or semantic attributes as well as fill. Default to no animation; when needed, keep transitions brief and respect reduced-motion preferences.
 
-## 6. Adapting across media
+## 6. Components
+
+Components are recurring small structures distilled from real use. Use one only when its meaning applies; a page does not need all of them. Values follow sections 2–4. "Web" means websites and articles; "Slides" means the 16:9 canvas.
+
+| Component | Medium | Structure | Rules |
+| --- | --- | --- | --- |
+| Label (kicker) | Web, slides | Short uppercase Latin or plain Chinese text above a heading | `accent-text`, label/meta size; at most one per section; it names the section, it does not repeat the heading |
+| Site header and navigation | Web | Name plus 3–5 links; a top bar, or a sticky left sidebar on long reading pages | Links use `muted`, no underline at rest, `accent-text` with underline on hover; at least 44 px targets; a sidebar moves to the top at 960 px |
+| Footer | Web | Name and a short link row, separated by a 1 px `border` rule | Same link treatment as navigation; no second navigation tree |
+| Skip link | Web | First focusable element, hidden until focused | `accent-text` fill with `on-dark` text when visible |
+| Dated index | Web | List of entries: date plus title, optional language or type note | Date in `muted`, label/meta size, tabular figures; title is the link; 1 px rules between rows or open spacing, no cards; stack date above title at 640 px |
+| Timeline | Web, slides | Horizontal 1 px `border` line with 11 px ring markers in `accent-line`; period, name, one-line description below each | Mark only the current or selected stage with a filled marker plus text; keep order chronological; on narrow screens use a labeled, keyboard-focusable horizontal scroll region rather than shrinking text |
+| Disclosure | Web | Native `details` and `summary` revealing secondary detail inline | Summary in `muted` with a direction indicator; visible focus; the closed state must still convey the main point; deep links to hidden content should open it |
+| Related links | Web | Aside beside or below prose: 2 px `accent-line` top rule, small `accent-text` heading, dated link list | Up to about five links; separate rows with 1 px rules; place after the claim they support |
+| Quote and callout | Web, slides | 3 px `accent-line` left rule; optional `accent-surface` fill; 16–24 px padding | One key statement or summary; never a box per paragraph; a heading is optional |
+| Code | Web | Inline code on `neutral-fill`; blocks on `neutral-surface` with 1 px `border`, 6 px radius, 16–24 px padding | Monospace stack `ui-monospace, SFMono-Regular, Consolas, monospace` at about 0.88 em; blocks scroll horizontally inside themselves; use plain text diagrams only when a drawn figure is not worth it |
+| Wide table | Web | Table inside a labeled local scroll region | Keep a minimum width that preserves columns; or, for comparisons with few columns, stack each row as a labeled block at 640 px |
+
+Two compositions from personal sites stay guidance, not fixed components. An introduction can pair a large name with a role label, one positioning sentence, a short paragraph, and a quiet link row; an optional illustration must not push the text below the fold and shrinks beside the name on narrow screens. A position statement can pair a short numbered label, a large claim, supporting prose, and a related-links aside. Recompose both for the content rather than copying a page.
+
+## 7. Adapting across media
 
 **Slides:** use a fixed 1600 × 900 canvas, 16:9. Converting to 1920 × 1080 multiplies all sizes, spacing, lines, and coordinates by 1.2; this is canvas scaling, not px-to-pt conversion. A viewer may scale the whole slide proportionally. Inspect every final slide after export. Use fewer ideas and a stronger focal point than a reading page. Process, comparison, evidence, and conclusion slides should have different compositions.
 
@@ -155,7 +177,7 @@ Use deep green with white text for primary actions; hover can use the body-text 
 
 **Dark mode:** this version defines only a light theme. Define and verify new pairings for a dark theme; do not invert the palette automatically.
 
-## 7. Preferred choices and failure modes
+## 8. Preferred choices and failure modes
 
 | Situation | Prefer | Avoid |
 | --- | --- | --- |
@@ -165,7 +187,7 @@ Use deep green with white text for primary actions; hover can use the body-text 
 | Too much content | Recompose, grow a web region, or discuss another slide | Silent deletion, clipping, or illegible shrinking |
 | Reusing the system | Color roles, type proportions, lines, and spacing | Copying demo titles, identities, projects, or outcome numbers |
 
-## 8. Delivery checks
+## 9. Delivery checks
 
 - Use this file's palette; explain the function and scope of any additional color.
 - Keep category meanings and hierarchy consistent. Pair necessary color semantics with text or shape.
@@ -177,7 +199,7 @@ Use deep green with white text for primary actions; hover can use the body-text 
 - Review every slide at the final canvas size and with final fonts. Clearly label fictional data.
 - Confirm that the structure reflects the content's meaning and that containers serve a purpose.
 
-## 9. Using and maintaining the specification
+## 10. Using and maintaining the specification
 
 Provide this entire guide with the task's content. Choose relevant examples as visual references, never as content or layout requirements. See [README.md](README.md) for a copyable prompt and workflow.
 

@@ -33,13 +33,19 @@ a:hover { color: var(--accent-text); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 img { display: block; max-width: 100%; height: auto; }
 code { font: .88em ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
-p code { background: var(--neutral-fill); padding: 2px 4px; border-radius: 6px; }
-.eyebrow { color: var(--accent-text); font-size: 14px; letter-spacing: .12em; margin-bottom: 24px; }
+p code, li code { background: var(--neutral-fill); padding: 2px 4px; border-radius: 6px; }
+pre { margin: 0; padding: 24px; overflow-x: auto; background: var(--neutral-surface); border: 1px solid var(--border); border-radius: 6px; line-height: 1.6; }
+pre code { font-size: 15px; overflow-wrap: normal; }
+blockquote { margin: 0; padding: 16px 24px; border-left: 3px solid var(--accent-line); background: var(--accent-surface); }
+.skip-link { position: absolute; left: 20px; top: 12px; padding: 12px 20px; background: var(--accent-text); color: var(--on-dark); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.eyebrow, .kicker { color: var(--accent-text); font-size: 14px; letter-spacing: .12em; margin-bottom: 24px; }
 .intro { font-size: 20px; color: var(--muted); margin-top: 24px; max-width: 65ch; }
 .caption, figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 16px; }
 .page-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-@media (max-width: 900px) { main { padding: 40px 32px; } }
-@media (max-width: 600px) {
+@media (max-width: 960px) { main { padding: 40px 32px; } }
+@media (max-width: 640px) {
+  pre { padding: 16px; }
   body { font-size: 17px; }
   main { padding: 32px 20px; }
   h1 { font-size: 34px; }
