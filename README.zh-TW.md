@@ -70,6 +70,8 @@ Personal Visual System 把這些反覆出現的判斷整理成可以重複交給
 [填入媒介、讀者、限制與來源內容。]
 ```
 
+使用 Claude Design、Google Stitch 等接受 DESIGN.md 的設計 agent 時，直接上傳 `visual-style-guide.md`；第 1–9 章依照 DESIGN.md 的章節順序。
+
 使用 Codex、Claude Code 等能讀取 repository 的 agent 時：
 
 1. 提供 repository 存取權與這次任務的內容。

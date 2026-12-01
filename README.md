@@ -73,6 +73,8 @@ My task and content:
 [Describe the medium, audience, constraints, and source content here.]
 ```
 
+For design agents that accept a DESIGN.md file, such as Claude Design or Google Stitch, upload `visual-style-guide.md` as is; sections 1–9 follow the DESIGN.md order.
+
 For repository-aware agents such as Codex or Claude Code:
 
 1. Provide repository access and the task-specific content.
