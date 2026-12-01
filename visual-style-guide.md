@@ -1,6 +1,6 @@
 # Visual style guide: warm white, soft green, gray blue
 
-Specification 1.3 · 2026-12-01 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
+Specification 1.4 · 2026-12-01 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
 
 This is a content-independent visual specification. Provide the complete file to an AI without requiring a particular framework or plugin. This guide owns the rules and exact values; HTML examples demonstrate how they look.
 
@@ -50,7 +50,18 @@ The following block is the canonical machine-readable palette. Edit values here,
   "neutral-fill": "#ECEFED",
   "neutral-surface": "#F5F7F6",
   "border": "#CCD3D0",
-  "on-dark": "#FFFFFF"
+  "on-dark": "#FFFFFF",
+  "warning-text": "#7A5410",
+  "warning-fill": "#F7EEDB",
+  "warning-border": "#D8BE8A",
+  "danger-text": "#9A3A31",
+  "danger-fill": "#F8E7E4",
+  "danger-border": "#D9A49C",
+  "chart-1": "#2D8E6B",
+  "chart-2": "#8C5087",
+  "chart-3": "#B38236",
+  "chart-4": "#2E669C",
+  "chart-5": "#B6675A"
 }
 ```
 <!-- style-tokens:end -->
@@ -64,11 +75,14 @@ The following block is the canonical machine-readable palette. Edit values here,
 | Secondary category | `secondary-fill` | `secondary-text`; `secondary-border` | Only when a category distinction is needed |
 | Neutral group | `neutral-surface` or `neutral-fill` | `text`, `muted`; `border` | Inputs, context, or supporting information |
 | Primary web action | `accent-text` | `on-dark` | One primary action per region |
-| Connections / charts | `canvas` | `accent-line` | Relationships and data; use `accent-text` for small text |
+| Connections | `canvas` | `accent-line` | Relationships and single-series data; use `accent-text` for small text |
+| Chart series | `canvas` | `chart-1` … `chart-5` in fixed order | Two or more series; labels stay in `text` or `muted` |
+| Warning state | `warning-fill` | `warning-text`; `warning-border` | Caution that needs attention; always with a label or icon |
+| Danger state | `danger-fill` | `danger-text`; `danger-border` | Failure, error, or irreversible risk; always with a label or icon |
 
 Build hierarchy first with warm white, neutral text, and gray rules; size, weight, and spacing distinguish headings, not a lighter color. Add a green focal point, then blue only if another category requires it. Most pages need only one accent family. Keep the category mapping consistent throughout an artifact; green can mean a primary system, blue a secondary analytical path, and gray context, but these meanings depend on the task.
 
-Green does not automatically mean success. Gray blue is the text-link color; when it also marks a category, keep links distinguishable by underline. Label success, failure, and warning explicitly. If additional status colors are necessary, document their purpose and scope. Do not use white text on soft green or pale blue, or pale text on warm white. Low saturation belongs in fills, not illegible body text.
+Green does not automatically mean success. Gray blue is the text-link color; when it also marks a category, keep links distinguishable by underline. Status colors are reserved for state: `warning-*` for caution and `danger-*` for failure or risk. Success uses the accent family and information uses the secondary family, each with an explicit label. Never reuse status colors as chart series or decoration, and never let color alone carry a state. Do not use white text on soft green or pale blue, or pale text on warm white. Low saturation belongs in fills, not illegible body text.
 
 Use an internal contrast target of at least 4.5:1 for ordinary text against its actual background. Reserve `muted` for warm white or very light surfaces; on stronger fills use `text` or the corresponding dark category text. Pale borders group information; they must not be the only way to identify an essential control.
 
@@ -114,7 +128,7 @@ Use `neutral-surface` for table headers with dark text and an optional 2 px gree
 
 ### Charts and metrics
 
-Use soft green for one series; add gray blue or neutral gray for additional series. Use dark labels and name series directly instead of relying only on color or legends. Keep gridlines pale. Preserve real data scales, units, and sources. Explicitly label fictional values and illustrative charts; they must never look like actual reported outcomes.
+Use `accent-line` for a single series. For two to five series, assign `chart-1` to `chart-5` in that fixed order, never cycled or reordered by rank; a filtered series keeps its color. The order was validated for color-vision deficiency and normal-vision separation against `canvas`; slightly higher chroma than the interface palette keeps marks distinguishable. More than five series fold into an "Other" group in `muted` gray, or become small multiples. Show a legend for two or more series and label up to four directly; values and labels use text colors, not series colors. Use one y-axis; split different measures into separate charts. Keep gridlines pale. Preserve real data scales, units, and sources. Explicitly label fictional values and illustrative charts; they must never look like actual reported outcomes.
 
 ### Images and captions
 
@@ -150,6 +164,57 @@ Two compositions from personal sites stay guidance, not fixed components. An int
 | Radius | 6–8 px | Applies to cards, figures, and code blocks alike; avoid pill-shaped content containers |
 
 Use whitespace, alignment, and rules first. Add containers only for a meaningful boundary, a color role, or interaction. Avoid nested layers of cards.
+
+### Machine-readable scale
+
+The following block exports the typography, spacing, shape, and layout values above as CSS custom properties, such as `--space-4` or `--type-body`. Web values use the desktop end of each range; `-mobile` values apply at or below 640 px. Breakpoints are listed for reference; CSS media queries cannot read custom properties.
+
+<!-- scale-tokens:start -->
+```json
+{
+  "font-sans": "Lato, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", Arial, sans-serif",
+  "font-mono": "ui-monospace, SFMono-Regular, Consolas, monospace",
+  "type-title": "48px",
+  "type-section": "28px",
+  "type-component": "20px",
+  "type-body": "18px",
+  "type-caption": "14px",
+  "type-label": "13px",
+  "type-metric": "56px",
+  "type-title-mobile": "34px",
+  "type-section-mobile": "24px",
+  "type-body-mobile": "17px",
+  "slide-title": "45px",
+  "slide-body": "28px",
+  "slide-caption": "22px",
+  "slide-label": "21px",
+  "leading-heading": "1.2",
+  "leading-body": "1.6",
+  "leading-slide": "1.4",
+  "space-1": "4px",
+  "space-2": "8px",
+  "space-3": "12px",
+  "space-4": "16px",
+  "space-5": "24px",
+  "space-6": "32px",
+  "space-7": "48px",
+  "space-8": "64px",
+  "radius-sm": "6px",
+  "radius-md": "8px",
+  "border-width": "1px",
+  "accent-width": "2px",
+  "rule-width": "3px",
+  "content-max": "1120px",
+  "prose-max": "760px",
+  "gutter-mobile": "20px",
+  "touch-target": "44px",
+  "breakpoint-medium": "960px",
+  "breakpoint-narrow": "640px",
+  "slide-width": "1600px",
+  "slide-height": "900px"
+}
+```
+<!-- scale-tokens:end -->
 
 ### Composition grammar
 
@@ -209,7 +274,15 @@ Interactive targets are at least 44 px high on every width. Gutters own horizont
 
 ## 9. Agent prompt guide
 
-Provide this entire guide with the task's content. Choose relevant examples as visual references, never as content or layout requirements. See [README.md](README.md) for a copyable prompt and workflow.
+Provide this entire guide with the task's content. Choose relevant examples as visual references, never as content or layout requirements. When this file is used alone, the following instructions are enough; [README.md](README.md) has a longer prompt and workflow.
+
+```text
+Use this guide as the visual specification. Preserve my content, claims,
+uncertainty, and meaning; never copy demo content or an example's layout.
+Choose structure from the relationships in the content (section 5), then
+apply the palette, type, components, and spacing. Render the result and run
+the delivery checks below; disclose font fallback and any departures.
+```
 
 ### Delivery checks
 
@@ -226,7 +299,7 @@ Provide this entire guide with the task's content. Choose relevant examples as v
 ### Maintaining the specification
 
 - [style-preview.html](style-preview.html) is a self-contained, offline visual reference with embedded Lato and its font license. Its layout is maintained directly; the token generator synchronizes its marked palette and swatch labels.
-- [tokens/tokens.json](tokens/tokens.json) and [tokens/tokens.css](tokens/tokens.css) are generated from the JSON block above. Do not edit them by hand. Only colors are machine-readable in v0.1; numeric typography and spacing guidance remains in this guide.
+- [tokens/tokens.json](tokens/tokens.json) and [tokens/tokens.css](tokens/tokens.css) are generated from the JSON block above. Do not edit them by hand. Colors and the scale block are machine-readable; the token generator also rewrites the presentation template's inline palette. Reference CSS keeps literal values that match the scale.
 - [styles/base.css](styles/base.css) and [styles/patterns.css](styles/patterns.css) are minimal reference implementations. Fix shared behavior there, medium-specific composition in the relevant example, and design rules here.
 - Run `python3 tools/generate_tokens.py`, then `python3 tools/validate.py` after changes. Refresh affected screenshots after visual review; static screenshots are not automatically rebuilt or checked for freshness.
 - Screenshots are actual browser renders: a representative article excerpt, one full process slide, and a complete diagram. Preview crops do not change the underlying examples.

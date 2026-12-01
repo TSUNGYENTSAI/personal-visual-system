@@ -9,7 +9,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 sys.dont_write_bytecode = True
-from generate_tokens import ROOT, load_tokens, json_text, css_text, preview_text
+from generate_tokens import ROOT, load_tokens, load_scale, json_text, css_text, preview_text, template_text
 from validate_template import validate_template
 
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -82,9 +82,12 @@ def main():
         check((ROOT / name).is_file(), f'missing {name}')
     try:
         tokens = load_tokens()
+        scale = load_scale()
         errors.extend(validate_template(ROOT, tokens))
-        check((ROOT / 'tokens/tokens.json').read_text() == json_text(tokens), 'generated JSON differs from guide; regenerate')
-        check((ROOT / 'tokens/tokens.css').read_text() == css_text(tokens), 'generated CSS differs from guide; regenerate')
+        template = (ROOT / 'templates/presentation.html').read_text()
+        check(template == template_text(template, tokens), 'presentation template palette differs from guide; regenerate')
+        check((ROOT / 'tokens/tokens.json').read_text() == json_text(tokens, scale), 'generated JSON differs from guide; regenerate')
+        check((ROOT / 'tokens/tokens.css').read_text() == css_text(tokens, scale), 'generated CSS differs from guide; regenerate')
         preview = (ROOT / 'style-preview.html').read_text()
         check(preview == preview_text(preview, tokens), 'standalone preview palette differs from guide; regenerate')
     except (OSError, ValueError) as error:

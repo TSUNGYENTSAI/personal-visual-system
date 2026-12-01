@@ -42,7 +42,7 @@ Grouping, position, and connections distinguish publication from review and corr
 
 ## What is being reused?
 
-- **Tokens:** exact color values, plus typography, spacing, and border rules. v0.1 exports colors as JSON and CSS.
+- **Tokens:** exact colors, including status and chart series, plus typography, spacing, radius, and layout values, exported as JSON and CSS custom properties.
 - **Visual patterns:** flows, comparisons, metrics, tables, figures, and callouts.
 - **Components:** labels, navigation, dated indexes, timelines, disclosures, related links, quotes, and code, distilled from real reading and personal-site use.
 - **Composition grammar:** rules for choosing structure from meaning. Align comparisons, connect sequences, give evidence room, and keep prose in a natural reading flow.
@@ -90,7 +90,7 @@ For direct CSS use, load `tokens/tokens.css`, `styles/base.css`, then `styles/pa
 
 - `visual-style-guide.md` — canonical specification and color source
 - `AGENTS.md` — agent workflow
-- `tokens/` — generated JSON and CSS palette
+- `tokens/` — generated JSON and CSS tokens
 - `styles/` — minimal reference CSS
 - `examples/` — article and diagram implementations, plus the presentation entry point
 - `templates/` — reusable HTML presentation and editing guide
