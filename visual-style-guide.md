@@ -1,19 +1,19 @@
 # Visual style guide: warm white, soft green, gray blue
 
-Specification 1.0 · 2026-09-16 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
+Specification 1.1 · 2026-12-01 · Repository release v0.1 · Slides, websites, diagrams, and technical documents
 
 This is a content-independent visual specification. Provide the complete file to an AI without requiring a particular framework or plugin. This guide owns the rules and exact values; HTML examples demonstrate how they look.
 
 ## Quick instruction for an AI
 
-Use a light, restrained, low-saturation visual language with clear structure. Use warm white `#FCFCFA`, body text `#24302D`, and secondary text `#66706D`. Deep green `#356B5B` establishes emphasis; soft green `#5F8D7A` marks connections; pale green `#EFF5F2` groups primary information. Introduce gray blue only to distinguish a secondary category. Prefer Lato for Latin text and Noto Sans TC for Traditional Chinese; disclose system font fallback. Use thin borders, 6–8 px radii, generous whitespace, and clear type hierarchy. Establish one focal point per region. Organize through spacing and alignment before adding containers. Avoid gradients, neon, glass effects, and heavy shadows. Use a fixed 16:9 canvas for slides and responsive layouts with separate type sizes for web pages. Preserve the task's content and meaning; never import demo claims. Check fonts, overflow, contrast, and narrow screens before delivery.
+Use a light, restrained, low-saturation visual language with clear structure. Use warm white `#FCFCFA`, neutral charcoal `#303438` for body text and headings, and neutral gray `#666A70` for secondary text. Neutrals carry structure. Deep green `#356B5B` marks focus and interaction feedback; soft green `#5F8D7A` marks connections and meaningful diagram accents; pale green `#EFF5F2` groups primary information. Gray blue `#345A78` identifies text links and, when needed, a distinct secondary category. Prefer Lato for Latin text and Noto Sans TC for Traditional Chinese; disclose system font fallback. Use thin borders, 6–8 px radii, generous whitespace, and clear type hierarchy. Establish one focal point per region. Organize through spacing and alignment before adding containers. Avoid gradients, neon, glass effects, and heavy shadows. Use a fixed 16:9 canvas for slides and responsive layouts with separate type sizes for web pages. Preserve the task's content and meaning; never import demo claims. Check fonts, overflow, contrast, and narrow screens before delivery.
 
 ## 1. Identity and content boundaries
 
 | Aspect | Rule |
 | --- | --- |
 | Character | Quiet, clear, ordered; alignment, hierarchy, and relationships carry emphasis |
-| Visual field | Predominantly warm white; green for focus, gray for supporting information, blue for a distinct secondary category |
+| Visual field | Predominantly warm white with neutral charcoal text; green for focus, interaction feedback, and meaningful accents; gray for supporting information; gray blue for text links and a distinct secondary category |
 | Decoration | Must serve information; do not add icons, cards, color blocks, or background patterns to fill space |
 | Content | Topic, sections, page count, people, and data belong to the new task |
 | Stable rules | Exact palette, restrained saturation, type hierarchy, small radii, consistent color roles |
@@ -31,9 +31,9 @@ The following block is the canonical machine-readable palette. Edit values here,
 ```json
 {
   "canvas": "#FCFCFA",
-  "text": "#24302D",
-  "heading": "#505E58",
-  "muted": "#66706D",
+  "text": "#303438",
+  "heading": "#303438",
+  "muted": "#666A70",
   "accent-text": "#356B5B",
   "accent-line": "#5F8D7A",
   "accent-fill": "#DCE9E3",
@@ -53,7 +53,8 @@ The following block is the canonical machine-readable palette. Edit values here,
 
 | Role | Background | Text / line | Application |
 | --- | --- | --- | --- |
-| Page | `canvas` | `text`, `heading`, `muted` | Warm white dominates; do not lower body-text opacity |
+| Page | `canvas` | `text`, `heading`, `muted` | Warm white dominates; headings share the text color; do not lower body-text opacity |
+| Text link | `canvas` or light surface | `secondary-text`; hover `accent-text` | Underlined; the only default use of gray blue outside a secondary category |
 | Primary group | `accent-surface` | `text` or `accent-text`; `accent-border` | Process, key summary, or primary category |
 | Core / selected item | `accent-fill` | `accent-text`; `accent-line` | One emphasis level above a normal group; add a label or selection indicator |
 | Secondary category | `secondary-fill` | `secondary-text`; `secondary-border` | Only when a category distinction is needed |
@@ -61,9 +62,9 @@ The following block is the canonical machine-readable palette. Edit values here,
 | Primary web action | `accent-text` | `on-dark` | One primary action per region |
 | Connections / charts | `canvas` | `accent-line` | Relationships and data; use `accent-text` for small text |
 
-Build hierarchy first with warm white, dark text, and gray rules. Add a green focal point, then blue only if another category requires it. Most pages need only one accent family. Keep the category mapping consistent throughout an artifact; green can mean a primary system, blue a secondary analytical path, and gray context, but these meanings depend on the task.
+Build hierarchy first with warm white, neutral text, and gray rules; size, weight, and spacing distinguish headings, not a lighter color. Add a green focal point, then blue only if another category requires it. Most pages need only one accent family. Keep the category mapping consistent throughout an artifact; green can mean a primary system, blue a secondary analytical path, and gray context, but these meanings depend on the task.
 
-Green does not automatically mean success; blue does not automatically mean a link. Label success, failure, and warning explicitly. If additional status colors are necessary, document their purpose and scope. Do not use white text on soft green or pale blue, or pale text on warm white. Low saturation belongs in fills, not illegible body text.
+Green does not automatically mean success. Gray blue is the text-link color; when it also marks a category, keep links distinguishable by underline. Label success, failure, and warning explicitly. If additional status colors are necessary, document their purpose and scope. Do not use white text on soft green or pale blue, or pale text on warm white. Low saturation belongs in fills, not illegible body text.
 
 Use an internal contrast target of at least 4.5:1 for ordinary text against its actual background. Reserve `muted` for warm white or very light surfaces; on stronger fills use `text` or the corresponding dark category text. Pale borders group information; they must not be the only way to identify an essential control.
 
@@ -142,7 +143,7 @@ Preserve aspect ratio. Do not stretch images or tint photographs green. Use `con
 
 ### Web interaction
 
-Use deep green with white text for primary actions; hover can use the body-text color. Secondary buttons use transparent fill, deep-green text, and a deep-green border. Underline links. Keyboard focus uses a 2 px deep-green outline with 3 px offset; never remove visible focus. Aim for controls at least 44 px high. Indicate selection through text, an icon, or semantic attributes as well as fill. Default to no animation; when needed, keep transitions brief and respect reduced-motion preferences.
+Use deep green with white text for primary actions; hover can use the body-text color. Secondary buttons use transparent fill, deep-green text, and a deep-green border. Inline text links use `secondary-text` with a 1 px underline and 4 px offset; on hover they turn `accent-text` with a 2 px underline. Navigation and footer links may use `muted` without an underline at rest, provided hover and focus are visible. Keyboard focus uses a 2 px deep-green outline with 3 px offset; never remove visible focus. Aim for controls at least 44 px high. Indicate selection through text, an icon, or semantic attributes as well as fill. Default to no animation; when needed, keep transitions brief and respect reduced-motion preferences.
 
 ## 6. Adapting across media
 

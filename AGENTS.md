@@ -14,7 +14,7 @@ Understand the supplied content and its semantic relationships. Work in this ord
 
 Preserve supplied content and meaning. Do not invent claims or copy fictional demo content into a real artifact. Examples are references, not mandatory templates. Public examples must remain generic and contain no employer materials, private paths, internal prompts, or confidential data.
 
-Use the guide's warm-white canvas, restrained green emphasis, and gray blue only for secondary differentiation. Use dark readable text, Lato with documented CJK fallbacks, thin borders, 6–8 px radii, and whitespace before containers. Avoid excessive cards, gradients, neon, glass effects, and heavy shadows. Use responsive web composition and a fixed 16:9 slide canvas with their respective type scales.
+Use the guide's warm-white canvas, neutral charcoal text and headings, restrained green emphasis, and gray blue only for text links and secondary differentiation. Use Lato with documented CJK fallbacks, thin borders, 6–8 px radii, and whitespace before containers. Avoid excessive cards, gradients, neon, glass effects, and heavy shadows. Use responsive web composition and a fixed 16:9 slide canvas with their respective type scales.
 
 For reusable HTML decks, read `templates/README.md` and copy `templates/presentation.html`. Select layouts by meaning; replace visible placeholders and all hidden notes, source data, and metadata. Keep slide IDs and notes aligned. Do not overwrite the template with task-specific content.
 
